@@ -394,20 +394,131 @@
 
 .no-data { text-align: center; color: #64748b; padding: 40px !important; font-style: italic; font-size: 14px; }
 
-// Responsividade Avançada
-@media (max-width: 1024px) {
-  .metrics-grid { grid-template-columns: 1fr; }
+@media (min-width: 1400px) {
+  .dashboard-content {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .metric-value {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 1399px) and (min-width: 1024px) {
+  .metrics-grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .dashboard-content {
+    padding: 20px;
+    
+    &.menu-recuado {
+      margin-left: 0; 
+    }
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .vehicle-image {
+    max-width: 80%;
+    height: auto;
+  }
+
+  .top-bar {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .top-bar {
+    .brand h1 {
+      font-size: 18px;
+    }
+    .user-info span {
+      display: none;
+    }
+  }
+
+  .dashboard-content {
+    padding: 15px;
+    margin-top: 60px;
+  }
+
+  .search-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+
+    .form-select {
+      width: 100%;
+      min-width: auto;
+    }
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .metric-card {
+    padding: 15px;
+    
+    h3 { font-size: 13px; }
+    .metric-value { font-size: 24px; }
+  }
+
+  .vehicle-display {
+    padding: 20px 10px;
+    
+    .vehicle-image {
+      max-width: 100%;
+    }
+    .vehicle-title {
+      font-size: 20px;
+    }
+  }
+
   .table-header-actions {
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
-    .table-search-box { width: 100%; .search-input { flex: 1; } }
+    margin-bottom: 15px;
+  }
+
+  .table-search-box {
+    width: 100%;
+    
+    .search-input {
+      width: 100%;
+    }
+  }
+
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 4px;
+    
+    table {
+      min-width: 600px;
+    }
   }
 }
 
-@media (max-width: 768px) {
-  .top-bar { padding: 15px 20px; }
-  .dashboard-content { padding: 20px; }
-  .search-card { flex-direction: column; align-items: flex-start; .form-select { width: 100%; } }
-  .table-container { overflow-x: auto; table { min-width: 750px; } }
+@media (max-width: 360px) {
+  .top-bar .brand h1 {
+    display: none;
+  }
 }
