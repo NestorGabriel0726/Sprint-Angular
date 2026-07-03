@@ -1,1 +1,54 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   RESET GLOBAL - Limpa as bobeiras que o navegador coloca por padrão
+   ========================================================================== */
+
+// Esse seletor "*" serve para aplicar a regra em absolutamente todas as tags do HTML
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; // Faz o tamanho do elemento contar junto com a borda e padding
+}
+
+// Configurações padrão para o corpo da página inteira
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden; // Evita que a página fique com aquela barra de rolagem horizontal feia
+  background-color: #f4f6f9; // Um cinza bem clarinho de fundo para o dashboard não cansar os olhos
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; // Fonte padrão moderna
+  -webkit-font-smoothing: antialiased; // Deixa as letras mais nítidas em telas de Mac/iOS
+  -moz-osx-font-smoothing: grayscale; // Deixa as letras mais nítidas no Firefox
+}
+
+// Remove os pontinhos pretos de listas (útil para menus e tabelas)
+ul, ol {
+  list-style: none;
+}
+
+// Remove os sublinhados dos links azuis padrão
+a {
+  text-transform: none;
+  text-decoration: none;
+  color: inherit; // Faz o link puxar a cor do texto do pai dele
+}
+
+// Garante que imagens e ícones não estourem o tamanho das caixas deles
+img, picture, svg {
+  max-width: 100%;
+  display: block;
+}
+
+// Faz com que botões e campos de texto herdem a mesma fonte que o resto do site
+input, button, textarea, select {
+  font: inherit;
+}
+
+// Tira a borda azul feia que aparece quando clicamos em botões ou inputs
+input:focus, button:focus {
+  outline: none;
+}
+
+// Facilita a vida dizendo que todo botão precisa mostrar a mãozinha do mouse ao passar por cima
+button {
+  cursor: pointer;
+}

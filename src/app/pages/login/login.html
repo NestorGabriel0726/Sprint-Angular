@@ -1,0 +1,47 @@
+<div class="login-container">
+  <div class="background-overlay"></div>
+
+  <div class="login-box">
+    
+    <div class="login-header">
+      <h2>Ford Dashboard</h2>
+      <p>Acesse o painel administrativo</p>
+    </div>
+
+    <form (submit)="onSubmit(); $event.preventDefault()">
+      
+      <div class="input-group">
+        <label for="username">Usuário</label>
+        <input 
+          type="text" 
+          id="username" 
+          [(ngModel)]="nome" 
+          name="nome" 
+          placeholder="Digite seu usuário" 
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Senha</label>
+        <input 
+          type="password" 
+          id="password" 
+          [(ngModel)]="senha" 
+          name="senha" 
+          placeholder="Digite sua senha" 
+          required
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="error-box">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Carregando...' : 'Entrar' }}
+      </button>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<div class="dashboard-container">
+  
+  <header class="top-bar">
+  
+    <div class="left-section">
+    <button class="hamburger-btn" (click)="alternarMenu()" [ngClass]="{ 'ativo': menuAberto }">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">
+      <h1> Ford <span>Connect</span></h1>
+    </div>
+  </div>
+    
+    <div class="user-info">
+      <span>Olá, Administrador</span>
+      <img src="http://localhost:3000/img/ford.png" alt="Ford Logo" class="logo-ford">
+    </div>
+  </header>
+
+  <aside class="sidebar" [ngClass]="{ 'aberto': menuAberto }">
+    <nav class="sidebar-links">
+      <a routerLink="/home" (click)="alternarMenu()">🏠 Home</a>
+      <a routerLink="/dashboard" class="active" (click)="alternarMenu()">📊 Dashboard</a>
+      <hr>
+      <button class="btn-logout" (click)="logout()">Sair do Sistema</button>
+    </nav>
+  </aside>
+
+  <div class="sidebar-overlay" *ngIf="menuAberto" (click)="alternarMenu()"></div>
+
+  <main class="dashboard-content" [ngClass]="{ 'menu-recuado': menuAberto }">
+    
+    <div class="search-card">
+      <label for="modelSelect">Filtrar Visão Geral por Modelo:</label>
+      <select id="modelSelect" [(ngModel)]="selectedModel" (change)="onModelChange()" class="form-select" required>
+        <option value="" disabled selected>Selecione um modelo</option>
+        <option *ngFor="let v of vehicles" [value]="v.vehicle">{{ v.vehicle }}</option>
+      </select>
+    </div>
+
+    <div class="metrics-grid" *ngIf="selectedVehicleInfo">
+      <div class="metric-card">
+        <h3>Total de Vendas</h3>
+        <p class="metric-value">{{ selectedVehicleInfo.volumetotal | number }}</p>
+      </div>
+      <div class="metric-card">
+        <h3>Veículos Conectados</h3>
+        <p class="metric-value">{{ selectedVehicleInfo.connected | number }}</p>
+      </div>
+      <div class="metric-card">
+        <h3>Software Atualizado</h3>
+        <p class="metric-value">{{ selectedVehicleInfo.softwareUpdates | number }}</p>
+      </div>
+    </div>
+
+    <div class="showcase-container" *ngIf="selectedVehicleInfo">
+      <div class="vehicle-display">
+        <img [src]="selectedVehicleInfo.img" [alt]="selectedVehicleInfo.vehicle" class="vehicle-image">
+        <h2 class="vehicle-title">{{ selectedVehicleInfo.vehicle }}</h2>
+      </div>
+    </div>
+
+    <div class="table-section">
+      <div class="table-header-actions">
+        <div>
+          <h2>Monitoramento de Telemetria em Tempo Real</h2>
+          <p class="table-subtitle">Dados transmitidos via sensores de bordo</p>
+        </div>
+        <div class="table-search-box">
+          <input 
+            type="text" 
+            [(ngModel)]="searchVehicleCode" 
+            placeholder="Digite o código VIN..."
+            class="search-input"
+            (keyup.enter)="executarBuscaPorCodigo()"
+          />
+          <button class="btn-search" (click)="executarBuscaPorCodigo()">Buscar</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Código do Veículo</th>
+              <th>Modelo</th>
+              <th>Localização (Lat / Long)</th>
+              <th>Combustível / Bateria</th>
+              <th>Status do Sistema</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredVehicleData">
+              <td><span class="badge-code">{{ item?.vehicleCode }}</span></td>
+              <td class="vehicle-name">{{ item?.model }}</td>
+              <td>{{ item?.lat }}, {{ item?.long }}</td>
+              <td>
+                <div class="progress-bar-container">
+                  <div class="progress-bar" [ngClass]="{
+                    'electric': item?.nivelCombustivel && item.nivelCombustivel > 50, 
+                    'hybrid': item?.nivelCombustivel && item.nivelCombustivel <= 50
+                  }"></div>
+                  <span>{{ item?.nivelCombustivel }}%</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" [ngClass]="item?.status === 'on' ? 'online' : 'offline'">
+                  {{ item?.status === 'on' ? 'Conectado' : 'Desconectado' }}
+                </span>
+              </td>
+            </tr>
+            <tr *ngIf="filteredVehicleData.length === 0">
+              <td colspan="5" class="no-data">Nenhum veículo encontrado com este código de rastreio.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
