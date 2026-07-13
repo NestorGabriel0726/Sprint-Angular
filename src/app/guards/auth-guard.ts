@@ -1,16 +1,16 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 
-export const authGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = () => {
   const router = inject(Router);
-  
-  // Verifica se o usuário salvou o token de "logado" no navegador
-  const usuarioLogado = localStorage.getItem('token');
+
+  // Verifica se existe um usuário salvo no localStorage
+  const usuarioLogado = localStorage.getItem('user');
 
   if (usuarioLogado) {
-    return true; // Se achou o token, deixa entrar na rota (ex: dashboard)
-  } else {
-    router.navigate(['/login']); // Se não achou, barra o acesso e joga pro login
-    return false;
+    return true;
   }
+
+  // Se não existir usuário salvo, redireciona para o login
+  return router.createUrlTree(['/login']);
 };

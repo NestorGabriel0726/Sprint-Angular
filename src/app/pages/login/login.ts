@@ -2,26 +2,28 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { VehicleService } from '../../services/vehicle'; 
+import { VehicleService } from '../../services/vehicle';
 
 @Component({
   selector: 'app-login',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './login.html',
-  styleUrls: ['./login.scss'] 
+  styleUrls: ['./login.scss']
 })
 export class Login {
- 
+
   nome: string = '';
   senha: string = '';
   errorMessage: string = '';
   loading: boolean = false;
 
-  constructor(private vehicleService: VehicleService, private router: Router) {}
+  constructor(private vehicleService: VehicleService, private router: Router) { }
 
   onSubmit() {
     // Validação básica antes de enviar
+    console.log('onSubmit chamado');
+
     if (!this.nome || !this.senha) {
       this.errorMessage = 'Por favor, preencha todos os campos.';
       return;

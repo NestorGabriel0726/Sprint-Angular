@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 export class VehicleService {
   
   
-  private apiUrl = 'http://localhost:3000'; 
+  private apiUrl = 'http://localhost:3001'; 
 
   constructor(private http: HttpClient) { } // Ativa o HttpClient para fazer os pedidos na web
 
